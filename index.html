@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<!-- saved from url=(0062)file:///Users/darrinduncan/Downloads/blackdoctor-redesign.html -->
+<html lang="en">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+     <script async src="https://securepubads.g.doubleclick.net/tag/js/gpt.js"></script>
+  <script>
+    window.googletag = window.googletag || { cmd: [] };
+    googletag.cmd.push(function () {
+      // Leaderboard: scales from full leaderboard down to a mobile banner
+      var leaderboardMapping = googletag
+        .sizeMapping()
+        .addSize([1024, 0], [728, 90])
+        .addSize([768, 0], [468, 60])
+        .addSize([0, 0], [320, 50])
+        .build();
+
+      // Medium rectangle: 300x250 at every breakpoint (fits down to a 320px phone)
+      var rectangleMapping = googletag
+        .sizeMapping()
+        .addSize([0, 0], [300, 250])
+        .build();
+
+      googletag
+        .defineSlot('/6355419/Travel/Europe/France/Paris', [[728, 90], [468, 60], [320, 50]], 'ad-slot-1')
+        .defineSizeMapping(leaderboardMapping)
+        .addService(googletag.pubads());
+      googletag
+        .defineSlot('/6355419/Travel/Europe/France/Paris', [[728, 90], [468, 60], [320, 50]], 'ad-slot-2')
+        .defineSizeMapping(leaderboardMapping)
+        .addService(googletag.pubads());
+      googletag
+        .defineSlot('/6355419/Travel/Europe/France/Paris', [300, 250], 'ad-slot-3')
+        .defineSizeMapping(rectangleMapping)
+        .addService(googletag.pubads());
+
+      googletag.pubads().enableSingleRequest();
+      // Re-fetch the right creative when the viewport crosses a breakpoint
+      googletag.pubads().setCentering(true);
+      googletag.enableServices();
+    });
+  </script>
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BlackDoctor — Redesign Concept</title>
+<link rel="preconnect" href="https://fonts.googleapis.com/">
+<link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+<link href="./BlackDoctor — Redesign Concept_files/css2" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F6F2EA;
+    --paper-2:#EFE8DA;
+    --card:#FBF8F2;
+    --ink:#191613;
+    --ink-2:#5E564B;
+    --line:#E2DBCB;
+    --amber:#B97E16;
+    --amber-deep:#8A5C0E;
+    --evergreen:#1E3D34;
+    --evergreen-2:#15302A;
+    --sage:#D9E3D6;
+    --paper-rgb:246,242,234;
+
+    --serif:"Fraunces", Georgia, serif;
+    --sans:"Inter", system-ui, -apple-system, sans-serif;
+
+    --w:1180px;
+    --gap:clamp(20px,3vw,40px);
+    --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--paper);color:var(--ink);
+    font-family:var(--sans);font-size:16px;line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  .wrap{max-width:var(--w);margin:0 auto;padding:0 24px}
+
+  /* ---------- eyebrow / meta ---------- */
+  .eyebrow{
+    font:600 11px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;
+    color:var(--amber-deep);display:inline-flex;align-items:center;gap:8px;
+  }
+  .eyebrow::before{content:"";width:18px;height:1.5px;background:var(--amber);display:inline-block}
+  .eyebrow.plain::before{display:none}
+  .meta{
+    font:500 12px/1 var(--sans);color:var(--ink-2);letter-spacing:.02em;
+    display:flex;gap:14px;align-items:center;flex-wrap:wrap;
+  }
+  .meta .dot{width:3px;height:3px;border-radius:50%;background:var(--line)}
+
+  /* ---------- placeholders (art-directed image areas) ---------- */
+  .ph{position:relative;overflow:hidden;border-radius:4px;background:#cdbf9f}
+  .ph::after{content:"";position:absolute;inset:0;background:var(--grain);
+    mix-blend-mode:overlay;opacity:.35;pointer-events:none}
+  .ph--portrait{background:linear-gradient(150deg,#3a2e22,#7d5f3d 55%,#c79a4f)}
+  .ph--cells{background:radial-gradient(circle at 35% 30%,#7d2a2a,#3a1414 70%),conic-gradient(from 200deg,#9c3a3a,#5a1f1f)}
+  .ph--pills{background:linear-gradient(160deg,#d8cdb6,#b7a888)}
+  .ph--water{background:linear-gradient(160deg,#cfe0d8,#8fb4a6)}
+  .ph--maternal{background:linear-gradient(155deg,#2a1c14,#5e3d28 60%,#9c6b3f)}
+  .ph--couple{background:linear-gradient(160deg,#3b3026,#8a6a44)}
+  .ph--family{background:linear-gradient(155deg,#4a3a2c,#a07a4e)}
+  .ph--green-1{background:linear-gradient(160deg,#23463b,#3f6e5c)}
+  .ph--man{background:linear-gradient(160deg,#2b2b30,#6a5a48)}
+  .ph--woman{background:linear-gradient(160deg,#3a2c2c,#7e5a52)}
+  .ph--run{background:linear-gradient(155deg,#243d2c,#6f8a55)}
+  .ph .tag{
+    position:absolute;left:12px;bottom:12px;z-index:2;
+    font:600 10px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;
+    color:#fff;background:rgba(0,0,0,.35);backdrop-filter:blur(3px);
+    padding:6px 9px;border-radius:3px;
+  }
+
+  /* ---------- top utility bar ---------- */
+  .util{background:var(--ink);color:#E7E0D2}
+  .util .wrap{display:flex;justify-content:space-between;align-items:center;
+    height:34px;font:500 11.5px/1 var(--sans);letter-spacing:.05em}
+  .util a{opacity:.85}.util a:hover{opacity:1}
+  .util .left{text-transform:uppercase;letter-spacing:.14em;color:var(--amber)}
+  .util .right{display:flex;gap:20px}
+  @media(max-width:640px){.util .left{display:none}}
+
+  /* ---------- header ---------- */
+  .site-header{position:sticky;top:0;z-index:50;background:rgba(var(--paper-rgb),.86);
+    backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .25s,box-shadow .25s}
+  .site-header.scrolled{border-color:var(--line);box-shadow:0 6px 24px -18px rgba(0,0,0,.4)}
+  .head-row{display:flex;align-items:center;justify-content:space-between;gap:24px;height:74px}
+  .brand{font-family:var(--serif);font-weight:600;font-size:28px;letter-spacing:-.01em;line-height:1;white-space:nowrap}
+  .brand .doc{font-style:italic;font-weight:500}
+  nav.main{display:flex;gap:26px}
+  nav.main a{font:500 14px/1 var(--sans);color:var(--ink);position:relative;padding:6px 0}
+  nav.main a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;
+    background:var(--amber);transform:scaleX(0);transform-origin:left;transition:transform .22s}
+  nav.main a:hover::after{transform:scaleX(1)}
+  .head-actions{display:flex;align-items:center;gap:14px}
+  .icon-btn{width:38px;height:38px;border:1px solid var(--line);background:transparent;border-radius:50%;
+    display:grid;place-items:center;cursor:pointer;color:var(--ink);transition:background .2s,border-color .2s}
+  .icon-btn:hover{background:var(--paper-2);border-color:#cfc6b2}
+  .btn-doc{font:600 13px/1 var(--sans);background:var(--ink);color:var(--paper);
+    padding:12px 18px;border-radius:999px;border:none;cursor:pointer;white-space:nowrap;transition:background .2s}
+  .btn-doc:hover{background:var(--evergreen)}
+  .menu-toggle{display:none}
+  @media(max-width:980px){
+    nav.main{display:none}
+    .menu-toggle{display:grid}
+    .btn-doc{display:none}
+  }
+
+  /* ---------- hero ---------- */
+  .hero .wrap{padding-top:clamp(28px,5vw,56px);padding-bottom:clamp(28px,4vw,48px)}
+  .hero-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(28px,4vw,56px);align-items:center}
+  .hero-copy .eyebrow{margin-bottom:20px}
+  .hero h1{font-family:var(--serif);font-weight:600;font-size:clamp(34px,5.2vw,60px);
+    line-height:1.02;letter-spacing:-.02em;margin:0 0 20px}
+  .hero .dek{font-size:clamp(16px,1.4vw,18px);color:var(--ink-2);max-width:46ch;margin:0 0 26px;line-height:1.55}
+  .hero-meta{display:flex;gap:14px;align-items:center}
+  .hero .ph{aspect-ratio:4/4.4;border-radius:6px}
+  .hero-photo::before{content:"";position:absolute;inset:0;z-index:0;
+    background:linear-gradient(150deg,rgba(58,46,34,.35),rgba(125,95,61,.28) 55%,rgba(199,154,79,.22)),
+      url('BlackDoctor — Redesign Concept_files/assets/hero.jpg') center/cover no-repeat;
+    transition:transform .6s ease}
+  .hero-photo:hover::before{transform:scale(1.06)}
+  @media(max-width:860px){
+    .hero-grid{grid-template-columns:1fr;gap:24px}
+    .hero .ph{aspect-ratio:16/11;order:-1}
+  }
+
+  /* ---------- section header ---------- */
+  .sec{padding:clamp(40px,5vw,68px) 0}
+  .sec-top{display:flex;align-items:flex-end;justify-content:space-between;
+    margin-bottom:28px;gap:16px;border-bottom:1px solid var(--line);padding-bottom:16px}
+  .sec-top h2{font-family:var(--serif);font-weight:600;font-size:clamp(22px,2.4vw,30px);
+    margin:0;letter-spacing:-.01em}
+  .view-all{font:600 13px/1 var(--sans);color:var(--ink);display:inline-flex;gap:7px;align-items:center}
+  .view-all:hover{color:var(--amber-deep)}
+  .view-all svg{transition:transform .2s}.view-all:hover svg{transform:translateX(3px)}
+
+  /* ---------- featured trio ---------- */
+  .trio{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap)}
+  .card .ph{aspect-ratio:16/11;margin-bottom:16px;transition:transform .35s}
+  .card{display:block}
+  .card:hover .ph{transform:translateY(-4px)}
+  .card h3{font-family:var(--serif);font-weight:600;font-size:20px;line-height:1.18;
+    margin:0 0 8px;letter-spacing:-.005em}
+  .card:hover h3{color:var(--amber-deep)}
+  .card p{font-size:14px;color:var(--ink-2);margin:0 0 14px;line-height:1.5}
+  @media(max-width:760px){.trio{grid-template-columns:1fr;gap:34px}}
+
+  /* ---------- spotlight ---------- */
+  .spotlight{background:var(--evergreen);color:#F1ECE0;border-radius:10px;overflow:hidden;
+    display:grid;grid-template-columns:1.1fr 1fr;min-height:420px}
+  .spotlight .ph{height:100%;border-radius:0}
+  .spotlight .ph::after{opacity:.25}
+  .spot-copy{padding:clamp(32px,4vw,56px);display:flex;flex-direction:column;justify-content:center}
+  .spot-copy .eyebrow{color:#E2B454}
+  .spot-copy .eyebrow::before{background:#E2B454}
+  .spot-stat{font-family:var(--serif);font-weight:600;font-size:clamp(56px,8vw,96px);
+    line-height:.9;letter-spacing:-.03em;margin:18px 0 6px;color:#fff}
+  .spot-stat span{font-size:.42em;vertical-align:super;font-weight:500}
+  .spot-lead{font-family:var(--serif);font-size:clamp(18px,1.7vw,22px);line-height:1.35;
+    margin:0 0 16px;max-width:34ch}
+  .spot-copy p.body{font-size:15px;line-height:1.6;color:#CFD8CD;margin:0 0 26px;max-width:46ch}
+  .btn-ghost{align-self:flex-start;font:600 13px/1 var(--sans);color:var(--evergreen);
+    background:#fff;padding:14px 22px;border-radius:999px;border:none;cursor:pointer;transition:transform .2s}
+  .btn-ghost:hover{transform:translateY(-2px)}
+  @media(max-width:780px){
+    .spotlight{grid-template-columns:1fr}
+    .spotlight .ph{aspect-ratio:16/9}
+  }
+
+  /* ---------- latest + rail ---------- */
+  .latest-grid{display:grid;grid-template-columns:1.6fr .9fr;gap:clamp(32px,4vw,56px);align-items:start}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+  .chip{font:600 12.5px/1 var(--sans);padding:9px 15px;border-radius:999px;border:1px solid var(--line);
+    background:transparent;color:var(--ink-2);cursor:pointer;transition:all .18s}
+  .chip:hover{border-color:#c9c0aa;color:var(--ink)}
+  .chip.active{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  .list-row{display:grid;grid-template-columns:140px 1fr;gap:18px;padding:22px 0;border-bottom:1px solid var(--line);align-items:center}
+  .list-row:first-child{padding-top:0}
+  .list-row .ph{aspect-ratio:4/3;margin:0}
+  .list-row h3{font-family:var(--serif);font-weight:600;font-size:19px;line-height:1.18;margin:0 0 9px}
+  .list-row:hover h3{color:var(--amber-deep)}
+  .list-row .meta{font-size:11.5px}
+  @media(max-width:560px){
+    .list-row{grid-template-columns:100px 1fr;gap:14px}
+    .list-row h3{font-size:16px}
+  }
+
+  /* rail */
+  .rail{display:flex;flex-direction:column;gap:28px;position:sticky;top:98px}
+  .rail-card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:24px}
+  .rail-card h4{font:600 12px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;
+    color:var(--ink-2);margin:0 0 18px}
+  .trend{display:flex;gap:14px;padding:13px 0;border-top:1px solid var(--line)}
+  .trend:first-of-type{border-top:none;padding-top:0}
+  .trend .num{font-family:var(--serif);font-weight:600;font-size:22px;color:var(--amber);line-height:1;min-width:22px}
+  .trend p{font-family:var(--serif);font-size:15.5px;line-height:1.25;margin:0}
+  .trend:hover p{color:var(--amber-deep)}
+
+  /* poll */
+  .poll h4{color:var(--amber-deep)}
+  .poll .q{font-family:var(--serif);font-size:18px;line-height:1.3;margin:0 0 16px}
+  .poll-opt{display:block;width:100%;text-align:left;font:500 14px/1.2 var(--sans);
+    padding:13px 15px;border:1px solid var(--line);border-radius:7px;background:transparent;
+    cursor:pointer;margin-bottom:9px;transition:all .18s;position:relative;overflow:hidden}
+  .poll-opt:hover{border-color:var(--amber)}
+  .poll-opt .bar{position:absolute;inset:0;background:var(--sage);width:0;transition:width .6s ease;z-index:0}
+  .poll-opt .lbl{position:relative;z-index:1;display:flex;justify-content:space-between}
+  .poll-opt .pct{opacity:0;transition:opacity .3s;font-weight:600;color:var(--evergreen)}
+  .poll.voted .poll-opt .pct{opacity:1}
+  .poll.voted .poll-opt{cursor:default}
+  .poll-foot{font-size:12px;color:var(--ink-2);margin:14px 0 0}
+
+  /* sponsored slot */
+  .sponsored{border:1px dashed var(--line);border-radius:8px;padding:18px;text-align:center;background:var(--paper-2)}
+  .sponsored .lbl{font:600 10px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2);margin-bottom:12px}
+  .sponsored .ph{aspect-ratio:3/2;margin:0;border-radius:5px}
+  /* responsive ad slots — center the creative, cap width, reserve height to avoid layout shift */
+  .ad-leaderboard,.ad-rectangle{margin:auto;display:flex;justify-content:center;align-items:center;
+    width:100%;overflow:hidden}
+  .ad-leaderboard{max-width:728px;min-height:90px}
+  .ad-rectangle{max-width:300px;min-height:250px}
+  @media(max-width:1023px){.ad-leaderboard{max-width:468px;min-height:60px}}
+  @media(max-width:767px){.ad-leaderboard{max-width:320px;min-height:50px}}
+  /* GPT writes an inline-width iframe; let it shrink on very narrow screens */
+  .ad-leaderboard iframe,.ad-rectangle iframe{max-width:100%}
+  @media(max-width:880px){
+    .latest-grid{grid-template-columns:1fr}
+    .rail{position:static;flex-direction:row;flex-wrap:wrap}
+    .rail-card{flex:1 1 260px}
+  }
+
+  /* ---------- newsletter ---------- */
+  .news{background:var(--ink);color:var(--paper);border-radius:10px;
+    padding:clamp(36px,5vw,64px);text-align:center;margin:clamp(20px,3vw,40px) 0}
+  .news .eyebrow{color:#E2B454;justify-content:center}
+  .news .eyebrow::before{background:#E2B454}
+  .news h2{font-family:var(--serif);font-weight:600;font-size:clamp(26px,3.4vw,40px);
+    margin:18px 0 12px;letter-spacing:-.01em;max-width:18ch;margin-left:auto;margin-right:auto}
+  .news p{color:#C7BFB0;margin:0 auto 28px;max-width:48ch}
+  .news-form{display:flex;gap:10px;max-width:440px;margin:0 auto}
+  .news-form input{flex:1;padding:15px 18px;border-radius:999px;border:1px solid #3a352c;
+    background:#221E18;color:var(--paper);font:400 15px var(--sans)}
+  .news-form input::placeholder{color:#8a8275}
+  .news-form input:focus{outline:2px solid var(--amber);outline-offset:1px}
+  .news-form button{background:var(--amber);color:#1b1407;border:none;padding:0 26px;border-radius:999px;
+    font:600 14px var(--sans);cursor:pointer;white-space:nowrap;transition:background .2s}
+  .news-form button:hover{background:#cf9326}
+  @media(max-width:520px){.news-form{flex-direction:column;border-radius:14px}.news-form input,.news-form button{border-radius:999px;padding:15px}}
+
+  /* ---------- footer ---------- */
+  footer{background:var(--ink);color:#C7BFB0;margin-top:clamp(40px,5vw,72px)}
+  .foot-top{display:grid;grid-template-columns:1.4fr repeat(4,1fr);gap:32px;padding:56px 0 40px}
+  .foot-brand .brand{color:var(--paper);font-size:30px}
+  .foot-tag{font-family:var(--serif);font-style:italic;color:#9a9casd;color:#9a927f;margin:10px 0 18px;font-size:17px}
+  .foot-brand p{font-size:13.5px;line-height:1.6;max-width:40ch}
+  .foot-col h5{font:600 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--paper);margin:0 0 16px}
+  .foot-col a{display:block;font-size:13.5px;padding:6px 0;color:#C7BFB0}
+  .foot-col a:hover{color:var(--amber)}
+  .foot-bottom{border-top:1px solid #2c2820;padding:22px 0;display:flex;
+    justify-content:space-between;align-items:center;gap:16px;font-size:12.5px;color:#8a8275}
+  .socials{display:flex;gap:10px}
+  .socials a{width:34px;height:34px;border:1px solid #2c2820;border-radius:50%;display:grid;place-items:center;color:#C7BFB0;transition:all .2s}
+  .socials a:hover{background:var(--amber);color:#1b1407;border-color:var(--amber)}
+  @media(max-width:840px){.foot-top{grid-template-columns:1fr 1fr}.foot-brand{grid-column:1/-1}}
+  @media(max-width:520px){.foot-bottom{flex-direction:column;text-align:center}}
+
+  /* mobile drawer */
+  .drawer{position:fixed;inset:0;z-index:100;background:var(--paper);transform:translateX(100%);
+    transition:transform .3s;padding:24px;display:flex;flex-direction:column}
+  .drawer.open{transform:translateX(0)}
+  .drawer-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px}
+  .drawer nav{display:flex;flex-direction:column;gap:4px}
+  .drawer nav a{font-family:var(--serif);font-size:24px;font-weight:500;padding:12px 0;border-bottom:1px solid var(--line)}
+
+  @media(prefers-reduced-motion:reduce){
+    *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+  }
+</style>
+</head>
+<body>
+
+<!-- utility -->
+<div class="util">
+  <div class="wrap">
+    <span class="left">Where Culture Meets Care</span>
+    <div class="right">
+      <a href="file:///Users/darrinduncan/Downloads/blackdoctor-redesign.html#">Newsletter</a>
+      <a href="file:///Users/darrinduncan/Downloads/blackdoctor-redesign.html#">Find a Doctor</a>
+      <a href="file:///Users/darrinduncan/Downloads/blackdoctor-redesign.html#">BlackDoctor TV</a>
+    </div>
+  </div>
+</div>
+
+<!-- header -->
+<header class="site-header" id="header">
+  <div class="wrap head-row">
+    <a href="file:///Users/darrinduncan/Downloads/blackdoctor-redesign.html#" class="brand">Black<span class="doc">Doctor</span></a>
+    <nav class="main">
+      <a href="file:///Users/darrinduncan/Downloads/blackdoctor-redesign.html#">Conditions</a>
+      <a href="file:///Users/darrinduncan/Downloads/blackdoctor-redesign.html#">Wellness</a>
+      <a href="file:///Users/darrinduncan/Downloads/blackdoctor-redesign.html#">Lifestyle</a>
+      <a href="file:///Users/darrinduncan/Downloads/blackdoctor-redesign.html#">Mental Health</a>
+      <a href="file:///Users/darrinduncan/Downloads/blackdoctor-redesign.html#">Clinical Trials</a>
+      <a href="file:///Users/darrinduncan/Downloads/blackdoctor-redesign.html#">Events</a>
+    </nav>
+    <div class="head-actions">
+      <button class="icon-btn" aria-label="Search">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"></circle><path d="m21 21-4.3-4.3"></path></svg>
+      </button>
+      <button class="btn-doc">Find a Doctor</button>
+      <button class="icon-btn menu-toggle" id="menuOpen" aria-label="Menu">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"></path></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- hero -->
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow">Women's Health · Cover Story</span>
+        <h1>PCOS Has a New Name. Here's Why That Matters for Black Women.</h1>
+        <p class="dek">After two decades of lobbying, the medical community has a new name for the condition once called polycystic ovary syndrome — and the change reflects how it actually shows up in Black women's bodies.</p>
+        <div class="hero-meta meta">
+          <span>By Karen Heslop</span><span class="dot"></span>
+          <span>8 min read</span><span class="dot"></span>
+          <span>May 18, 2026</span>
+        </div>
+      </div>
+      <div class="ph ph--portrait hero-photo"><span class="tag">Photography</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- Ad Section 1 -->
+<section class="sec" style="padding-top:8px">
+  <div class="wrap">
+    <div class="sponsored">
+          <div class="lbl">Sponsored</div>
+          <!-- Reserve the slot size to prevent layout shift -->
+          <div id="ad-slot-1" class="ad-leaderboard"></div>
+            <script>
+              googletag.cmd.push(function () { googletag.display('ad-slot-1'); });
+            </script>
+          </div>
+        </div>
+  </div>
+</section>
+
+<!-- featured trio -->
+<section class="sec" style="padding-top:8px">
+  <div class="wrap">
+    <div class="sec-top">
+      <h2>Featured Stories</h2>
+      <a href="file:///Users/darrinduncan/Downloads/blackdoctor-redesign.html#" class="view-all">View all <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+    </div>
+    <div class="trio">
+      <a href="file:///Users/darrinduncan/Downloads/blackdoctor-redesign.html#" class="card">
+        <div class="ph ph--portrait" style="background:url('BlackDoctor — Redesign Concept_files/assets/Black-Women-Dying-1.webp') center/cover no-repeat"><span class="tag">Investigation</span></div>
+        <span class="eyebrow plain">Safety</span>
+        <h3 style="margin-top:8px">Black Women's Deaths Are Exposing a Crisis We Can't Ignore</h3>
+        <p>Decades of being abused, misused, and undervalued have made safety a quiet, persistent emergency.</p>
+        <div class="meta"><span>Danielle Jennings</span><span class="dot"></span><span>6 min</span></div>
+      </a>
+      <a href="file:///Users/darrinduncan/Downloads/blackdoctor-redesign.html#" class="card">
+        <div class="ph ph--cells" style="background:url('BlackDoctor — Redesign Concept_files/assets/virus.jpg') center/cover no-repeat"><span class="tag">Disease</span></div>
+        <span class="eyebrow plain">Public Health</span>
+        <h3 style="margin-top:8px">Hantavirus: The Rare but Dangerous Disease Making Headlines</h3>
+        <p>It feels like everyone's talking about it. Here's what's real, what's hype, and what to watch for.</p>
+        <div class="meta"><span>Atia Elias</span><span class="dot"></span><span>4 min</span></div>
+      </a>
+      <a href="file:///Users/darrinduncan/Downloads/blackdoctor-redesign.html#" class="card">
+        <div class="ph ph--pills" style="background:url('BlackDoctor — Redesign Concept_files/assets/xanax.jpg') center/cover no-repeat"><span class="tag">Recall</span></div>
+        <span class="eyebrow plain">Medication</span>
+        <h3 style="margin-top:8px">Xanax Recall: What It Means for Your Anxiety Treatment</h3>
+        <p>Federal officials flagged a single lot after tests found tablets may not dissolve as expected.</p>
+        <div class="meta"><span>Isaac Morgan</span><span class="dot"></span><span>4 min</span></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- spotlight -->
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="spotlight">
+      <div class="ph ph--maternal"><span class="tag">Black Maternal Health</span></div>
+      <div class="spot-copy">
+        <span class="eyebrow">The Channel</span>
+        <div class="spot-stat" id="stat" data-target="3">3<span>×</span></div>
+        <p class="spot-lead">Black women are three times more likely to die from pregnancy-related causes than white women.</p>
+        <p class="body">Real change begins when we move from crisis to care — and from a single awareness week to year-round action. Explore the Black Maternal Health Channel.</p>
+        <button class="btn-ghost">Explore the channel →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Ad Section 2 -->
+<section class="sec" style="padding-top:8px">
+  <div class="wrap">
+    <div class="sponsored">
+          <div class="lbl">Sponsored</div>
+          <!-- Reserve the slot size to prevent layout shift -->
+          <div id="ad-slot-2" class="ad-leaderboard"></div>
+            <script>
+              googletag.cmd.push(function () { googletag.display('ad-slot-2'); });
+            </script>
+          </div>
+        </div>
+  </div>
+</section>
+
+<!-- latest + rail -->
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-top">
+      <h2>Latest</h2>
+      <a href="file:///Users/darrinduncan/Downloads/blackdoctor-redesign.html#" class="view-all">View all <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+    </div>
+
+    <div class="latest-grid">
+      <!-- left list -->
+      <div>
+        <div class="chips" id="chips">
+          <button class="chip active" data-f="all">All</button>
+          <button class="chip" data-f="wellness">Wellness</button>
+          <button class="chip" data-f="mens">Men's Health</button>
+          <button class="chip" data-f="womens">Women's Health</button>
+          <button class="chip" data-f="fitness">Fitness</button>
+        </div>
+
+        <div id="list">
+          <a href="file:///Users/darrinduncan/Downloads/blackdoctor-redesign.html#" class="list-row" data-c="wellness">
+            <div class="ph ph--pills"></div>
+            <div>
+              <span class="eyebrow plain">Wellness</span>
+              <h3 style="margin-top:6px">8 Supplements to Avoid When Taking GLP-1 Medications</h3>
+              <div class="meta"><span>Karen Heslop</span><span class="dot"></span><span>7 min</span><span class="dot"></span><span>Jun 6</span></div>
+            </div>
+          </a>
+          <a href="file:///Users/darrinduncan/Downloads/blackdoctor-redesign.html#" class="list-row" data-c="womens">
+            <div class="ph ph--woman"></div>
+            <div>
+              <span class="eyebrow plain">Women's Health</span>
+              <h3 style="margin-top:6px">"I Kept Getting Dismissed": How Black Women Can Push for Answers</h3>
+              <div class="meta"><span>Dominique Lambright</span><span class="dot"></span><span>10 min</span><span class="dot"></span><span>May 27</span></div>
+            </div>
+          </a>
+          <a href="file:///Users/darrinduncan/Downloads/blackdoctor-redesign.html#" class="list-row" data-c="mens">
+            <div class="ph ph--man"></div>
+            <div>
+              <span class="eyebrow plain">Men's Health</span>
+              <h3 style="margin-top:6px">"I'm Good" Isn't Always the Truth: Mental Health and Black Men</h3>
+              <div class="meta"><span>Dominique Lambright</span><span class="dot"></span><span>7 min</span><span class="dot"></span><span>Jun 1</span></div>
+            </div>
+          </a>
+          <a href="file:///Users/darrinduncan/Downloads/blackdoctor-redesign.html#" class="list-row" data-c="wellness">
+            <div class="ph ph--water"></div>
+            <div>
+              <span class="eyebrow plain">Wellness</span>
+              <h3 style="margin-top:6px">3 Ways to Improve Your Tap Water</h3>
+              <div class="meta"><span>Derrick Lane</span><span class="dot"></span><span>5 min</span><span class="dot"></span><span>Jun 8</span></div>
+            </div>
+          </a>
+          <a href="file:///Users/darrinduncan/Downloads/blackdoctor-redesign.html#" class="list-row" data-c="fitness">
+            <div class="ph ph--run"></div>
+            <div>
+              <span class="eyebrow plain">Fitness</span>
+              <h3 style="margin-top:6px">8 Ways to Walk Off the Weight — Fast</h3>
+              <div class="meta"><span>Derrick Lane</span><span class="dot"></span><span>4 min</span><span class="dot"></span><span>May 15</span></div>
+            </div>
+          </a>
+          <a href="file:///Users/darrinduncan/Downloads/blackdoctor-redesign.html#" class="list-row" data-c="womens">
+            <div class="ph ph--cells"></div>
+            <div>
+              <span class="eyebrow plain">Women's Health</span>
+              <h3 style="margin-top:6px">"They Don't Believe My Pain": Navigating ER Visits With Sickle Cell</h3>
+              <div class="meta"><span>Dominique Lambright</span><span class="dot"></span><span>7 min</span><span class="dot"></span><span>Jun 1</span></div>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <!-- rail -->
+      <aside class="rail">
+        <div class="rail-card poll" id="poll">
+          <h4>Quick Check</h4>
+          <p class="q">How many hours of sleep did you get last night?</p>
+          <button class="poll-opt" data-pct="14"><span class="bar"></span><span class="lbl">Less than 5 <span class="pct">14%</span></span></button>
+          <button class="poll-opt" data-pct="48"><span class="bar"></span><span class="lbl">5–6 hours <span class="pct">48%</span></span></button>
+          <button class="poll-opt" data-pct="31"><span class="bar"></span><span class="lbl">7–8 hours <span class="pct">31%</span></span></button>
+          <button class="poll-opt" data-pct="7"><span class="bar"></span><span class="lbl">More than 8 <span class="pct">7%</span></span></button>
+          <p class="poll-foot" id="pollFoot">Tap to see how readers answered.</p>
+        </div>
+
+        <div class="rail-card">
+          <h4>Trending Now</h4>
+          <a href="file:///Users/darrinduncan/Downloads/blackdoctor-redesign.html#" class="trend"><span class="num">1</span><p>Watermelon and Diabetes: It's Not Off Limits</p></a>
+          <a href="file:///Users/darrinduncan/Downloads/blackdoctor-redesign.html#" class="trend"><span class="num">2</span><p>An Optometrist Explains the Aging Eye</p></a>
+          <a href="file:///Users/darrinduncan/Downloads/blackdoctor-redesign.html#" class="trend"><span class="num">3</span><p>Men: Knowing Your PSA Number May Save Your Life</p></a>
+          <a href="file:///Users/darrinduncan/Downloads/blackdoctor-redesign.html#" class="trend"><span class="num">4</span><p>5 Reasons to Add Kemetic Yoga to Your Routine</p></a>
+          <a href="file:///Users/darrinduncan/Downloads/blackdoctor-redesign.html#" class="trend"><span class="num">5</span><p>Baby Wipes Recalled Due to Infection Risk</p></a>
+        </div>
+
+        <!-- Ad Section 3 -->
+        <div class="sponsored">
+          <div class="lbl">Sponsored</div>
+          <!-- Reserve the slot size to prevent layout shift -->
+            <div id="ad-slot-3" class="ad-rectangle">
+              <script>
+                googletag.cmd.push(function () { googletag.display('ad-slot-3'); });
+              </script>
+            </div>
+          <!-- div class="ph ph--couple">ADS</!-->
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- newsletter -->
+<section class="wrap">
+  <div class="news">
+    <span class="eyebrow">Join the community</span>
+    <h2>Health news that speaks your language.</h2>
+    <p>Evidence-based stories, written for our community — so you can break through the disparities and live life to the fullest. Free, weekly.</p>
+    <div class="news-form">
+      <input type="email" placeholder="Enter your email" aria-label="Email address">
+      <button>Subscribe</button>
+    </div>
+  </div>
+</section>
+
+<!-- footer -->
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a href="file:///Users/darrinduncan/Downloads/blackdoctor-redesign.html#" class="brand">Black<span class="doc">Doctor</span></a>
+        <p class="foot-tag">Where Culture Meets Care</p>
+        <p>The world's largest online health resource built specifically for the Black community — meeting you with information you can trust, in language that's yours.</p>
+      </div>
+      <div class="foot-col">
+        <h5>Explore</h5>
+        <a href="file:///Users/darrinduncan/Downloads/blackdoctor-redesign.html#">Conditions</a><a href="file:///Users/darrinduncan/Downloads/blackdoctor-redesign.html#">Wellness</a><a href="file:///Users/darrinduncan/Downloads/blackdoctor-redesign.html#">Lifestyle</a><a href="file:///Users/darrinduncan/Downloads/blackdoctor-redesign.html#">Longevity</a><a href="file:///Users/darrinduncan/Downloads/blackdoctor-redesign.html#">Clinical Trials</a>
+      </div>
+      <div class="foot-col">
+        <h5>Company</h5>
+        <a href="file:///Users/darrinduncan/Downloads/blackdoctor-redesign.html#">About Us</a><a href="file:///Users/darrinduncan/Downloads/blackdoctor-redesign.html#">Careers</a><a href="file:///Users/darrinduncan/Downloads/blackdoctor-redesign.html#">Media Kit</a><a href="file:///Users/darrinduncan/Downloads/blackdoctor-redesign.html#">Site Map</a>
+      </div>
+      <div class="foot-col">
+        <h5>Legal</h5>
+        <a href="file:///Users/darrinduncan/Downloads/blackdoctor-redesign.html#">Privacy Policy</a><a href="file:///Users/darrinduncan/Downloads/blackdoctor-redesign.html#">Terms of Service</a><a href="file:///Users/darrinduncan/Downloads/blackdoctor-redesign.html#">Editorial Policy</a><a href="file:///Users/darrinduncan/Downloads/blackdoctor-redesign.html#">Cookie Policy</a>
+      </div>
+      <div class="foot-col">
+        <h5>Our Brands</h5>
+        <a href="file:///Users/darrinduncan/Downloads/blackdoctor-redesign.html#">BlackDoctor Pro</a><a href="file:///Users/darrinduncan/Downloads/blackdoctor-redesign.html#">BlackDoctor Foundation</a><a href="file:///Users/darrinduncan/Downloads/blackdoctor-redesign.html#">Daily Vitamina</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 BlackDoctor, Inc. All rights reserved.</span>
+      <div class="socials">
+        <a href="file:///Users/darrinduncan/Downloads/blackdoctor-redesign.html#" aria-label="Facebook"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M14 9h3V6h-3c-2 0-3 1-3 3v2H9v3h2v7h3v-7h2.5l.5-3H14V9z"></path></svg></a>
+        <a href="file:///Users/darrinduncan/Downloads/blackdoctor-redesign.html#" aria-label="Instagram"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1" fill="currentColor"></circle></svg></a>
+        <a href="file:///Users/darrinduncan/Downloads/blackdoctor-redesign.html#" aria-label="YouTube"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12s0-3-.4-4.4a2.6 2.6 0 0 0-1.8-1.8C18.4 5.4 12 5.4 12 5.4s-6.4 0-7.8.4A2.6 2.6 0 0 0 2.4 7.6 27 27 0 0 0 2 12s0 3 .4 4.4a2.6 2.6 0 0 0 1.8 1.8c1.4.4 7.8.4 7.8.4s6.4 0 7.8-.4a2.6 2.6 0 0 0 1.8-1.8C22 15 22 12 22 12zM10 15V9l5 3-5 3z"></path></svg></a>
+        <a href="file:///Users/darrinduncan/Downloads/blackdoctor-redesign.html#" aria-label="X"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h3l-7 8 8 12h-6l-5-7-6 7H2l8-9L2 2h6l4 6 6-6z"></path></svg></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- mobile drawer -->
+<div class="drawer" id="drawer">
+  <div class="drawer-top">
+    <span class="brand">Black<span class="doc">Doctor</span></span>
+    <button class="icon-btn" id="menuClose" aria-label="Close menu">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+    </button>
+  </div>
+  <nav>
+    <a href="file:///Users/darrinduncan/Downloads/blackdoctor-redesign.html#">Conditions</a><a href="file:///Users/darrinduncan/Downloads/blackdoctor-redesign.html#">Wellness</a><a href="file:///Users/darrinduncan/Downloads/blackdoctor-redesign.html#">Lifestyle</a>
+    <a href="file:///Users/darrinduncan/Downloads/blackdoctor-redesign.html#">Mental Health</a><a href="file:///Users/darrinduncan/Downloads/blackdoctor-redesign.html#">Clinical Trials</a><a href="file:///Users/darrinduncan/Downloads/blackdoctor-redesign.html#">Find a Doctor</a>
+  </nav>
+</div>
+
+<script>
+  // sticky header shadow
+  const header = document.getElementById('header');
+  addEventListener('scroll', () => header.classList.toggle('scrolled', scrollY > 8));
+
+  // mobile drawer
+  const drawer = document.getElementById('drawer');
+  document.getElementById('menuOpen').onclick = () => drawer.classList.add('open');
+  document.getElementById('menuClose').onclick = () => drawer.classList.remove('open');
+  drawer.querySelectorAll('a').forEach(a => a.onclick = () => drawer.classList.remove('open'));
+
+  // stat count-up on scroll
+  const stat = document.getElementById('stat');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      const t = +stat.dataset.target; let n = 0;
+      const step = () => { n += .12; if (n >= t) { stat.firstChild.textContent = t; }
+        else { stat.firstChild.textContent = n.toFixed(1); requestAnimationFrame(step); } };
+      step(); io.unobserve(stat);
+    });
+  }, {threshold:.6});
+  io.observe(stat);
+
+  // topic filter
+  const chips = document.getElementById('chips');
+  chips.addEventListener('click', e => {
+    const b = e.target.closest('.chip'); if (!b) return;
+    chips.querySelector('.active').classList.remove('active');
+    b.classList.add('active');
+    const f = b.dataset.f;
+    document.querySelectorAll('#list .list-row').forEach(r => {
+      r.style.display = (f === 'all' || r.dataset.c === f) ? '' : 'none';
+    });
+  });
+
+  // poll
+  const poll = document.getElementById('poll');
+  poll.querySelectorAll('.poll-opt').forEach(opt => {
+    opt.addEventListener('click', () => {
+      if (poll.classList.contains('voted')) return;
+      poll.classList.add('voted');
+      poll.querySelectorAll('.poll-opt').forEach(o => o.querySelector('.bar').style.width = o.dataset.pct + '%');
+      document.getElementById('pollFoot').textContent = 'Thanks — based on 2,418 reader responses this week.';
+    });
+  });
+</script>
+
+
+</body></html>
